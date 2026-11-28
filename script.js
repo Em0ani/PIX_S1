@@ -236,6 +236,7 @@ function initializeCourse() {
   while((n=tw.nextNode())){if(n.parentElement.closest("script,style"))continue;const t=n.nodeValue,u=t.replace(/ ([?!:;»])/g," $1").replace(/« /g,"« ");if(u!==t)n.nodeValue=u}
 
   if(location.hash){const el=document.querySelector(location.hash);if(el){const i=slides.indexOf(el);if(i>=0)go(i)}}
+  else{const i=slides.findIndex(s=>s.id==="intro");if(i>=0)go(i)}
   document.getElementById("deck").setAttribute("aria-busy","false");
 }
 
